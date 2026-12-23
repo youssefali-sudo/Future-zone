@@ -1,0 +1,8 @@
+name = "future-zone"
+main = "src/index.js"
+compatibility_date = "2026-12-23"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "future-zone-db"
+database_id = "6b42ab3c-6572-46aa-bde1-175afe51f540"
