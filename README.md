@@ -1,20 +1,42 @@
-# Future Zone
+# بسهولة | BE-SOHOLA
 
-A global learning platform for courses, videos, books, AI-powered learning and interactive education.
+منصة عربية مفتوحة لصناع الكورسات والطلاب. يستطيع أي شخص إنشاء حساب كصانع محتوى تعليمي، إعداد كورس مجاني أو مدفوع، وإضافة وحدات ودروس وروابط فيديو أو ملفات.
 
-## Stack
-- Cloudflare Workers
-- Cloudflare D1
-- YouTube Data API (planned; official embedded player)
-- Cloudflare R2 / Stream (planned; requires account activation and configuration)
+## التقنية الحالية
+- Cloudflare Workers (واجهة متعددة المسارات)
+- Cloudflare D1 (قاعدة البيانات المربوطة في `wrangler.toml`)
+- HTML/CSS/JavaScript بدون إطار ثقيل
+- واجهة عربية RTL متجاوبة وثيم داكن
 
-## Development
-Configure the D1 database binding named `DB` in `wrangler.toml`, then run:
+## الصفحات
+- `/` الرئيسية
+- `/courses` استكشاف الكورسات والبحث والتصفية
+- `/course/:slug` تفاصيل الكورس
+- `/teach` صفحة صانع الكورسات
+- `/login` واجهة تسجيل الدخول (غير مربوطة بالمصادقة بعد)
+- `/signup` واجهة إنشاء الحساب (غير مربوطة بالمصادقة بعد)
+- `/dashboard` لوحة مستخدم أولية
+- `/api/health` فحص حالة Worker وربط D1
 
+## قاعدة البيانات
+ملف المخطط الأولي: `migrations/0001_marketplace.sql`.
+
+لتطبيقه على قاعدة D1 المرتبطة:
 ```bash
-npx wrangler dev
+npx wrangler d1 execute future-zone-db --remote --file=migrations/0001_marketplace.sql
 ```
 
-## Status
-Phase 1 foundation: responsive Arabic-first landing experience and Worker entry point.
-Integrations such as authentication, catalog search, YouTube API, uploads, and dashboards are not yet enabled.
+## تشغيل محلي
+```bash
+npm install -g wrangler
+wrangler dev
+```
+
+## النشر
+المستودع مضبوط على Cloudflare Worker عبر `wrangler.toml`. بعد مراجعة التغييرات، انشر باستخدام:
+```bash
+wrangler deploy
+```
+
+## حالة التنفيذ بوضوح
+الواجهة متعددة الصفحات وصفحات استكشاف وتفاصيل الكورس وصفحة المدرس ولوحة أولية موجودة. بطاقات الكورسات الحالية بيانات عرض توضيحية. التسجيل الحقيقي، الجلسات الآمنة، صلاحيات المدرسين، النشر إلى D1، رفع الملفات والفيديو، الدفع، الاشتراكات، والشهادات لم تُفعّل بعد. لا تستخدم نماذج الدخول الحالية لإدخال كلمات مرور حقيقية قبل ربط مزود مصادقة آمن.
